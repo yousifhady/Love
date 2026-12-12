@@ -1,429 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#190d19">
-<title>LOVE | Our Little World</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
-
-:root {
-  --pink:#ff91b9;
-  --rose:#d94e83;
-  --cream:#ffe5ee;
-  --bg:#190d19;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:radial-gradient(ellipse at top,#54223d 0%,#251322 48%,#100b14 100%);
-  color:#fff;
-  font-family:Cairo,sans-serif;
-  min-height:100vh;
-}
-
-button,input { font:inherit; }
-button { cursor:pointer; }
-.hidden { display:none!important; }
-
-#login {
-  position:fixed;
-  inset:0;
-  z-index:10;
-  display:grid;
-  place-items:center;
-  padding:22px;
-  background:linear-gradient(145deg,#170d1b,#4b1c39,#170d1b);
-}
-
-.login-card {
-  width:min(100%,390px);
-  padding:35px 25px;
-  text-align:center;
-  border:1px solid #ffffff25;
-  border-radius:28px;
-  background:#ffffff0c;
-  backdrop-filter:blur(18px);
-  box-shadow:0 25px 90px #0008;
-}
-
-.heart {
-  font-size:48px;
-  animation:pulse 1.6s infinite;
-}
-
-.brand {
-  font:700 48px 'Playfair Display',serif;
-  letter-spacing:7px;
-  color:var(--pink);
-  margin:5px;
-}
-
-.login-card p { color:#f2c4d6; }
-
-#password {
-  width:100%;
-  padding:14px;
-  border:1px solid #ffffff35;
-  border-radius:14px;
-  background:#ffffff12;
-  color:white;
-  text-align:center;
-  margin:15px 0;
-  outline:none;
-}
-
-#password::placeholder { color:#d6b5c5; }
-
-.primary {
-  border:0;
-  border-radius:30px;
-  padding:12px 26px;
-  color:#351426;
-  background:linear-gradient(120deg,#ffd0df,#ff86b5);
-  font-weight:800;
-  box-shadow:0 8px 25px #ff72a533;
-}
-
-.primary:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-
-#error {
-  color:#ffadc9;
-  font-size:13px;
-  min-height:28px;
-  margin-top:10px;
-}
-
-main {
-  max-width:760px;
-  margin:auto;
-  padding:22px 17px 60px;
-}
-
-header {
-  text-align:center;
-  padding:25px 0 12px;
-}
-
-header h1 {
-  font:700 54px 'Playfair Display',serif;
-  letter-spacing:8px;
-  color:var(--pink);
-  margin:0;
-  text-shadow:0 0 35px #ff75ad55;
-}
-
-header p {
-  color:#eac3d4;
-  letter-spacing:2px;
-  font-size:12px;
-}
-
-.section {
-  margin:23px 0;
-  padding:25px 19px;
-  border:1px solid #ffffff20;
-  border-radius:25px;
-  background:linear-gradient(145deg,#ffffff12,#ffffff05);
-  box-shadow:0 16px 45px #0003;
-  text-align:center;
-  overflow:hidden;
-}
-
-.section h2 {
-  font-size:21px;
-  color:#ffabc9;
-  margin:0 0 10px;
-}
-
-.sub {
-  color:#dcbacb;
-  font-size:13px;
-}
-
-.envelope {
-  font-size:92px;
-  display:inline-block;
-  cursor:pointer;
-  filter:drop-shadow(0 12px 18px #0005);
-  transition:.3s;
-  animation:float 3s ease-in-out infinite;
-}
-
-.envelope:hover { transform:scale(1.08); }
-
-#letter {
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .8s ease;
-}
-
-#letter.open { max-height:400px; }
-
-.letter-inner {
-  margin-top:18px;
-  padding:23px 15px;
-  border-radius:18px;
-  background:#fff0f5;
-  color:#61243f;
-  line-height:2.2;
-  font-size:18px;
-}
-
-.letter-inner strong { color:#c43e76; }
-
-.counter {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-top:20px;
-}
-
-.time {
-  padding:13px 3px;
-  background:#ffffff12;
-  border:1px solid #ffffff15;
-  border-radius:15px;
-}
-
-.time b {
-  display:block;
-  font-size:25px;
-  color:#ff9cbd;
-  font-variant-numeric:tabular-nums;
-}
-
-.time span {
-  font-size:11px;
-  color:#e9c3d4;
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-top:15px;
-}
-
-.photo {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  border-radius:15px;
-  border:1px solid #ffffff25;
-  cursor:pointer;
-}
-
-.add {
-  display:inline-block;
-  margin:12px 0;
-  padding:10px 17px;
-  border-radius:25px;
-  background:#ffffff17;
-  color:#ffe0eb;
-  border:1px solid #ffffff25;
-}
-
-.add input { display:none; }
-
-#songName {
-  font-size:13px;
-  color:#ffd3e3;
-  margin:10px;
-}
-
-audio {
-  width:100%;
-  margin-top:10px;
-}
-
-.memory-date {
-  font:700 32px 'Playfair Display',serif;
-  color:#ff9cbd;
-  direction:ltr;
-}
-
-.mapline {
-  font:700 24px 'Playfair Display',serif;
-  color:#ffd1e1;
-  line-height:1.6;
-  direction:ltr;
-}
-
-footer {
-  text-align:center;
-  color:#d5a6bd;
-  font-size:12px;
-  padding:22px;
-}
-
-#viewer {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  background:#000e;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
-
-#viewer img {
-  max-width:100%;
-  max-height:85vh;
-  border-radius:15px;
-}
-
-.close {
-  position:absolute;
-  top:20px;
-  right:20px;
-  background:#ffffff25;
-  color:white;
-  border:0;
-  border-radius:50%;
-  width:42px;
-  height:42px;
-  font-size:22px;
-}
-
-@keyframes pulse {
-  50% { transform:scale(1.13); }
-}
-
-@keyframes float {
-  50% { transform:translateY(-9px); }
-}
-
-@media(max-width:420px) {
-  header h1 { font-size:45px; }
-  .section { padding:22px 13px; }
-  .photo { height:155px; }
-  .time b { font-size:21px; }
-}
-</style>
-</head>
-
-<body>
-
-<div id="login">
-  <div class="login-card">
-    <div class="heart">♥</div>
-    <div class="brand">LOVE</div>
-    <p>Our little world, just for us.</p>
-
-    <input id="password" type="password" placeholder="اكتبي كلمة السر">
-
-    <button class="primary" id="loginButton" onclick="unlock()">
-      افتحي عالمنا ♥
-    </button>
-
-    <div id="error"></div>
-    <small style="color:#bd9cac">A place made with love</small>
-  </div>
-</div>
-
-<main id="site" class="hidden">
-
-  <header>
-    <h1>LOVE</h1>
-    <p>OUR LITTLE WORLD · FOREVER US</p>
-    <div style="color:#ffabc9;font-size:20px">♡ ∞ ♡</div>
-  </header>
-
-  <section class="section">
-    <h2>رسالة صغيرة من قلبي ليكي</h2>
-    <p class="sub">في جواب مستنيكي... افتحيه ❤️</p>
-    <div class="envelope" onclick="toggleLetter()">💌</div>
-
-    <div id="letter">
-      <div class="letter-inner">
-        <strong>إلى أجمل إنسانة في حياتي...</strong><br>
-        بحبك يا أغلى إنسانة في الدنيا،<br>
-        ست البنات، يا روحي، يا نور عيني، يا قلبي...<br>
-        بحبك لحد ما أموت ♥
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Our Story Together ⏳</h2>
-    <p class="sub">من يوم ما بدأت أجمل حكاية في حياتي</p>
-    <div class="memory-date">12 · 03 · 2023</div>
-
-    <div class="counter">
-      <div class="time"><b id="days">0</b><span>يوم</span></div>
-      <div class="time"><b id="hours">0</b><span>ساعة</span></div>
-      <div class="time"><b id="minutes">0</b><span>دقيقة</span></div>
-      <div class="time"><b id="seconds">0</b><span>ثانية</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Our Beautiful Memories 📸</h2>
-    <p class="sub">كل صورة حكاية... وكل حكاية ليها مكان في قلبي</p>
-
-    <label class="add">
-      ＋ اختاري صور من موبايلك
-      <input id="photos" type="file" accept="image/*" multiple>
-    </label>
-
-    <div id="gallery" class="gallery"></div>
-    <p class="sub">الصور المضافة هنا للمعاينة على هذا الجهاز فقط حاليًا.</p>
-  </section>
-
-  <section class="section">
-    <h2>Our Song 🎵</h2>
-    <p class="sub">اختاري الأغنية اللي تفكرك بينا</p>
-
-    <label class="add">
-      ♫ اختاري أغنيتنا
-      <input id="song" type="file" accept="audio/*">
-    </label>
-
-    <div id="songName">No song selected yet ♡</div>
-    <audio id="player" controls loop></audio>
-    <p class="sub">الأغنية المختارة تعمل على هذا الجهاز فقط حاليًا.</p>
-  </section>
-
-  <section class="section">
-    <h2>Best Day Of My Life</h2>
-    <div style="font-size:45px">🌹</div>
-    <div class="memory-date">12 · 03 · 2023</div>
-    <p class="sub">The day my favorite story began.</p>
-  </section>
-
-  <section class="section">
-    <div style="font-size:42px">🗺️</div>
-    <h2>One Last Thing...</h2>
-    <div class="mapline">
-      Are you a map?<br>
-      Because I always get lost in your eyes.
-    </div>
-    <p class="sub">And I never want to be found. ♥</p>
-  </section>
-
-  <footer>
-    Made with all my love ♥<br>
-    Forever & Always
-  </footer>
-
-</main>
-
-<div id="viewer" onclick="closeViewer()">
-  <button class="close" onclick="closeViewer()">×</button>
-  <img id="bigPhoto" alt="Our memory">
-</div>
-
-<script>
 "use strict";
 
 const SUPABASE_URL = "https://fhhsbkglghdfoxhxbdop.supabase.co";
@@ -431,14 +6,29 @@ const SUPABASE_URL = "https://fhhsbkglghdfoxhxbdop.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_nlzgI4dF4gne9mPCI1TyCw_L6lBIIa7";
 
+let sessionToken = null;
+
+function setStatus(message, isError = false) {
+  let el = document.getElementById("syncStatus");
+
+  if (!el) {
+    el = document.createElement("p");
+    el.id = "syncStatus";
+    el.style.cssText =
+      "text-align:center;font-size:13px;color:#ffd3e3;margin:12px 0;";
+    document.querySelector("main header").after(el);
+  }
+
+  el.textContent = message;
+  el.style.color = isError ? "#ffadc9" : "#ffd3e3";
+}
+
 async function unlock() {
   const passwordInput = document.getElementById("password");
   const error = document.getElementById("error");
   const loginButton = document.getElementById("loginButton");
 
-  const password = passwordInput.value;
-
-  if (!password) {
+  if (!passwordInput.value) {
     error.textContent = "اكتبي كلمة السر الأول ❤️";
     return;
   }
@@ -456,60 +46,85 @@ async function unlock() {
           "apikey": SUPABASE_PUBLISHABLE_KEY,
           "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
         },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({
+          password: passwordInput.value
+        })
       }
     );
 
-    const responseText = await response.text();
+    const result = await response.json();
 
-    let result;
-
-    try {
-      result = JSON.parse(responseText);
-    } catch {
+    if (!response.ok || !result.success || !result.token) {
       throw new Error(
-        `السيرفر رجّع استجابة غير مفهومة. HTTP ${response.status}`
+        result.error || "كلمة السر غير صحيحة ❤️"
       );
     }
 
-    if (!response.ok) {
-      if (response.status === 401) {
-        throw new Error("السيرفر رفض الطلب (401). راجع إعداد Verify JWT.");
-      }
-
-      if (response.status === 404) {
-        throw new Error("لم يتم العثور على Function باسم love-access.");
-      }
-
-      throw new Error(
-        result.error || `حدث خطأ من السيرفر. HTTP ${response.status}`
-      );
-    }
-
-    if (!result.success || !result.token) {
-      throw new Error(result.error || "السيرفر لم يرجع رمز الدخول.");
-    }
-
-    sessionStorage.setItem("love_session", result.token);
+    sessionToken = result.token;
+    sessionStorage.setItem("love_session", sessionToken);
 
     document.getElementById("login").classList.add("hidden");
     document.getElementById("site").classList.remove("hidden");
 
     error.textContent = "";
+    passwordInput.value = "";
+
+    await loadSharedFiles();
 
   } catch (err) {
-    console.error("LOVE login error:", err);
+    console.error(err);
     error.textContent = err.message || "مشكلة في الاتصال بالسيرفر.";
   } finally {
     loginButton.disabled = false;
   }
 }
 
-document.getElementById("password").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    unlock();
-  }
+document.getElementById("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") unlock();
 });
+
+async function storageRequest(action, extra = {}) {
+  if (!sessionToken) {
+    sessionToken = sessionStorage.getItem("love_session");
+  }
+
+  if (!sessionToken) {
+    throw new Error("انتهت جلسة الدخول. سجلي الدخول مرة أخرى.");
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/functions/v1/love-storage`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "x-love-session": sessionToken
+      },
+      body: JSON.stringify({
+        action,
+        ...extra
+      })
+    }
+  );
+
+  const result = await response.json();
+
+  if (response.status === 401) {
+    sessionToken = null;
+    sessionStorage.removeItem("love_session");
+    document.getElementById("login").classList.remove("hidden");
+    document.getElementById("site").classList.add("hidden");
+    throw new Error("انتهت جلسة الدخول. اكتبي كلمة السر مرة أخرى.");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.error || `خطأ في التخزين: ${response.status}`);
+  }
+
+  return result;
+}
 
 function toggleLetter() {
   document.getElementById("letter").classList.toggle("open");
@@ -517,76 +132,207 @@ function toggleLetter() {
 
 function updateCounter() {
   const start = new Date(2023, 2, 12, 0, 0, 0);
-
   let diff = Math.max(0, Date.now() - start.getTime());
 
-  const d = Math.floor(diff / 86400000);
+  const days = Math.floor(diff / 86400000);
   diff %= 86400000;
 
-  const h = Math.floor(diff / 3600000);
+  const hours = Math.floor(diff / 3600000);
   diff %= 3600000;
 
-  const m = Math.floor(diff / 60000);
+  const minutes = Math.floor(diff / 60000);
   diff %= 60000;
 
-  const s = Math.floor(diff / 1000);
+  const seconds = Math.floor(diff / 1000);
 
-  document.getElementById("days").textContent = d;
-  document.getElementById("hours").textContent = h;
-  document.getElementById("minutes").textContent = m;
-  document.getElementById("seconds").textContent = s;
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
 }
 
 updateCounter();
 setInterval(updateCounter, 1000);
 
-document.getElementById("photos").addEventListener("change", function() {
-  [...this.files].forEach(file => {
-    if (!file.type.startsWith("image/")) return;
+function encodeBase64Url(bytes) {
+  let binary = "";
+  const chunkSize = 8192;
 
-    const reader = new FileReader();
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(
+      ...bytes.subarray(i, i + chunkSize)
+    );
+  }
 
-    reader.onload = event => {
-      const img = document.createElement("img");
+  return btoa(binary)
+    .replace(/=/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
+}
 
-      img.src = event.target.result;
-      img.className = "photo";
+async function uploadFile(file) {
+  if (file.size > 25 * 1024 * 1024) {
+    throw new Error("حجم الملف أكبر من 25 ميجابايت.");
+  }
 
-      img.onclick = () => {
-        document.getElementById("bigPhoto").src = img.src;
-        document.getElementById("viewer").style.display = "flex";
-      };
+  const bytes = new Uint8Array(await file.arrayBuffer());
 
-      document.getElementById("gallery").appendChild(img);
-    };
-
-    reader.readAsDataURL(file);
+  const result = await storageRequest("upload", {
+    name: file.name,
+    mime: file.type || "application/octet-stream",
+    data: encodeBase64Url(bytes)
   });
 
-  this.value = "";
-});
+  return result.path;
+}
+
+async function getSignedUrl(path) {
+  const result = await storageRequest("signed-url", { path });
+  return result.url;
+}
+
+function showPhoto(url) {
+  document.getElementById("bigPhoto").src = url;
+  document.getElementById("viewer").style.display = "flex";
+}
 
 function closeViewer() {
   document.getElementById("viewer").style.display = "none";
 }
 
-document.getElementById("song").addEventListener("change", function() {
-  if (!this.files[0]) return;
+function isAudioFile(name, mime = "") {
+  return mime.startsWith("audio/") ||
+    /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(name);
+}
 
-  const player = document.getElementById("player");
+async function loadSharedFiles() {
+  setStatus("بنحمّل ذكرياتكم... ❤️");
 
-  if (player.src) {
-    URL.revokeObjectURL(player.src);
+  try {
+    const result = await storageRequest("list");
+    const files = Array.isArray(result.files) ? result.files : [];
+
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+
+    let latestAudio = null;
+
+    for (const file of files) {
+      const name = file.name || "";
+      const path = name.startsWith("shared/")
+        ? name
+        : `shared/${name}`;
+
+      const mime =
+        file.metadata?.mimetype ||
+        file.metadata?.contentType ||
+        "";
+
+      if (isAudioFile(name, mime)) {
+        if (
+          !latestAudio ||
+          String(file.created_at || "") >
+          String(latestAudio.created_at || "")
+        ) {
+          latestAudio = { ...file, path };
+        }
+
+        continue;
+      }
+
+      if (
+        !mime.startsWith("image/") &&
+        !/\.(jpg|jpeg|png|gif|webp|avif|heic)$/i.test(name)
+      ) {
+        continue;
+      }
+
+      const url = await getSignedUrl(path);
+
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "Our memory";
+      img.className = "photo";
+      img.loading = "lazy";
+      img.onclick = () => showPhoto(url);
+
+      gallery.appendChild(img);
+    }
+
+    const player = document.getElementById("player");
+    const songName = document.getElementById("songName");
+
+    if (latestAudio) {
+      const url = await getSignedUrl(latestAudio.path);
+      player.src = url;
+      songName.textContent = latestAudio.name;
+    } else {
+      player.removeAttribute("src");
+      player.load();
+      songName.textContent = "No song selected yet ♡";
+    }
+
+    setStatus("كل ذكرياتكم متزامنة ❤️");
+
+  } catch (err) {
+    console.error(err);
+    setStatus(err.message || "تعذر تحميل الذكريات.", true);
+  }
+}
+
+document.getElementById("photos").addEventListener("change", async function() {
+  const files = [...this.files];
+  this.value = "";
+
+  if (!files.length) return;
+
+  try {
+    setStatus("جاري رفع الصور... ❤️");
+
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) continue;
+      await uploadFile(file);
+    }
+
+    await loadSharedFiles();
+    setStatus("الصور اترفعت وظهرت في عالمكم ❤️");
+
+  } catch (err) {
+    console.error(err);
+    setStatus(err.message || "فشل رفع الصور.", true);
+  }
+});
+
+document.getElementById("song").addEventListener("change", async function() {
+  const file = this.files[0];
+  this.value = "";
+
+  if (!file) return;
+
+  if (!file.type.startsWith("audio/")) {
+    setStatus("اختاري ملف صوتي صحيح.", true);
+    return;
   }
 
-  player.src = URL.createObjectURL(this.files[0]);
+  try {
+    setStatus("جاري رفع الأغنية... 🎵");
 
-  document.getElementById("songName").textContent =
-    this.files[0].name;
+    await uploadFile(file);
+    await loadSharedFiles();
+
+    setStatus("أغنيتكم بقت محفوظة ومشتركة ❤️");
+
+  } catch (err) {
+    console.error(err);
+    setStatus(err.message || "فشل رفع الأغنية.", true);
+  }
 });
-</script>
 
-</body>
-</html>
+// استعادة الجلسة عند إعادة فتح الصفحة
+sessionToken = sessionStorage.getItem("love_session");
 
- 
+if (sessionToken) {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("site").classList.remove("hidden");
+  loadSharedFiles();
+}
