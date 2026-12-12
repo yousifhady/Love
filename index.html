@@ -148,18 +148,54 @@ footer{text-align:center;color:#d5a6bd;font-size:12px;padding:22px}
 </div>
 
 <script>
-const DEMO_PASSWORD="fofojojo1830";
-// قفل تجريبي فقط. لا يوفر حماية حقيقية قبل إضافة حماية من الخادم.
-function unlock(){
- if(document.getElementById('password').value===DEMO_PASSWORD){
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('site').classList.remove('hidden');
- }else{
-  document.getElementById('error').textContent='كلمة السر غير صحيحة، حاولي مرة تانية ♥';
- }
+
+const SUPABASE_URL = "https://fhhsbkglghdfoxhxbdop.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nlzgI4dF4gne9mPCI1TyCw_L6lBIIa7";
+
+async function unlock() {
+  const passwordInput = document.getElementById("password");
+  const error = document.getElementById("error");
+  const password = passwordInput.value;
+
+  error.textContent = "جاري التحقق... ♥";
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/functions/v1/love-access`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        },
+        body: JSON.stringify({ password })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.token) {
+      error.textContent = "كلمة السر غير صحيحة، حاولي مرة تانية ♥";
+      return;
+    }
+
+    sessionStorage.setItem("love_session", result.token);
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("site").classList.remove("hidden");
+
+    error.textContent = "";
+  } catch (err) {
+    error.textContent = "في مشكلة في الاتصال، حاولي تاني ♥";
+  }
 }
-document.getElementById('password').addEventListener('keydown',e=>{
- if(e.key==='Enter')unlock();
+
+document.getElementById("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") unlock();
+});
+
 });
 function toggleLetter(){
  document.getElementById('letter').classList.toggle('open');
